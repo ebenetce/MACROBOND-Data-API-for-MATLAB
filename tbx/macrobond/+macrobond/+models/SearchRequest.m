@@ -5,6 +5,7 @@ classdef SearchRequest < macrobond.JSONMapper
 %   includeDiscontinued - If True, discontinued entities will be included in the search - type: logical
 %   filters - One or more filters that specifies what to search for - type: array of SearchFilter
 %   suggestFilters - If set to true, include suggestions of filters in the search result. - type: logical
+%   ver - The version of the search engine to use. Default is 0. Set to 1 for the new search engine. - type: int32
 %   noMetadata - If set to true, no metadata but only the name of the entities will be returned. - type: logical
 %   allowLongResult - If set to true, allow for longer search results. noMetaData must be set to true. limit must be 0 or omitted. - type: logical
 %   limit - Limit the number of results, must be a value between 1 and 10 000. Default is 500. - type: int32
@@ -22,6 +23,8 @@ classdef SearchRequest < macrobond.JSONMapper
         filters macrobond.models.SearchFilter { macrobond.JSONMapper.fieldName(filters,"filters"), macrobond.JSONMapper.JSONArray}
         % suggestFilters - If set to true, include suggestions of filters in the search result. - type: logical
         suggestFilters logical { macrobond.JSONMapper.fieldName(suggestFilters,"suggestFilters")}
+        % ver - The version of the search engine to use. Default is 0. Set to 1 for the new search engine. - type: int32
+        ver int32 { macrobond.JSONMapper.fieldName(ver,"ver")}
         % noMetadata - If set to true, no metadata but only the name of the entities will be returned. - type: logical
         noMetadata logical { macrobond.JSONMapper.fieldName(noMetadata,"noMetadata")}
         % allowLongResult - If set to true, allow for longer search results. noMetaData must be set to true. limit must be 0 or omitted. - type: logical

@@ -5,12 +5,14 @@
 +macrobond/+api/Series.m
 +macrobond/+api/SeriesTree.m
 +macrobond/+api/SubscriptionList.m
++macrobond/+api/UsageStatistics.m
 +macrobond/+models/AnnualUniqueSeriesConsumptionValue.m
 +macrobond/+models/AttributeFilter.m
 +macrobond/+models/AttributeFilterCollection.m
 +macrobond/+models/AttributeFilterValue.m
 +macrobond/+models/CalendarDateMode.m
 +macrobond/+models/CalendarMergeMode.m
++macrobond/+models/CheckUsageResponse.m
 +macrobond/+models/DataPackageListResponse.m
 +macrobond/+models/DataPackageListState.m
 +macrobond/+models/DateTypeDefinedEntityRequest.m

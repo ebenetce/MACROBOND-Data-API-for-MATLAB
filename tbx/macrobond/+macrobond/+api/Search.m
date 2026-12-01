@@ -112,6 +112,7 @@ classdef Search < macrobond.BaseClient
             %   noMetaData - If true, do not include full metadata in the response., Type: logical
             %   allowLongResult - If true, allow for longer search results. noMetaData must be set to true. limit must be 0 or omitted., Type: logical
             %   limit - Limit the number of results, must be a value between 1 and 10 000. Default is 500., Type: int32, Format: int32
+            %   ver - The version of the search engine to use. Default is 0. Set to 1 for the new search engine., Type: int32, Format: int32
             %   text - Specify one or more words to search for. Words are separated by space., Type: string
             %
             % Responses:
@@ -133,6 +134,7 @@ classdef Search < macrobond.BaseClient
               optionals.noMetaData logical
               optionals.allowLongResult logical
               optionals.limit int32
+              optionals.ver int32
               optionals.text string
             end
 
@@ -181,6 +183,7 @@ classdef Search < macrobond.BaseClient
             if isfield(optionals, "noMetaData"), uri.Query(end+1) = matlab.net.QueryParameter("noMetaData", optionals.noMetaData); end
             if isfield(optionals, "allowLongResult"), uri.Query(end+1) = matlab.net.QueryParameter("allowLongResult", optionals.allowLongResult); end
             if isfield(optionals, "limit"), uri.Query(end+1) = matlab.net.QueryParameter("limit", optionals.limit); end
+            if isfield(optionals, "ver"), uri.Query(end+1) = matlab.net.QueryParameter("ver", optionals.ver); end
             if isfield(optionals, "text"), uri.Query(end+1) = matlab.net.QueryParameter("text", optionals.text); end
             uri.Query(end+1) = matlab.net.QueryParameter("filter", filter);
             
@@ -249,6 +252,7 @@ classdef Search < macrobond.BaseClient
             %           includeDiscontinued
             %           filters
             %           suggestFilters
+            %           ver
             %           noMetadata
             %           allowLongResult
             %           limit
@@ -332,6 +336,7 @@ classdef Search < macrobond.BaseClient
                 "includeDiscontinued",...
                 "filters",...
                 "suggestFilters",...
+                "ver",...
                 "noMetadata",...
                 "allowLongResult",...
                 "limit",...
@@ -402,6 +407,7 @@ classdef Search < macrobond.BaseClient
             %           includeDiscontinued
             %           filters
             %           suggestFilters
+            %           ver
             %
             % No optional parameters
             %
@@ -483,6 +489,7 @@ classdef Search < macrobond.BaseClient
                 "includeDiscontinued",...
                 "filters",...
                 "suggestFilters",...
+                "ver",...
             ];
             request.Body(1).Payload = SearchForDisplayRequest.getPayload(requiredProperties,optionalProperties);
 

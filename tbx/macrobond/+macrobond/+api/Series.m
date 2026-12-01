@@ -52,7 +52,6 @@ classdef Series < macrobond.BaseClient
     %   seriesFetchvintageseriesGet - Fetch one or more vintage series
     %   seriesGetdatapackagelistGet - Get a list of entities for accounts that subscribe to data packages only
     %   seriesGetrevisioninfoGet - Get information about if a record of updates is stored for one or more series
-    %   seriesGetusagestatisticsGet - Get usage statistics
     %
     % See Also: matlab.net.http.HTTPOptions, matlab.net.http.Credentials, 
     %   CookieJar.setCookies, macrobond.BaseClient
@@ -1776,118 +1775,6 @@ classdef Series < macrobond.BaseClient
             end
         
         end % seriesGetrevisioninfoGet method
-
-        function [code, result, response] = seriesGetusagestatisticsGet(obj)
-            % seriesGetusagestatisticsGet Get usage statistics
-            % Get usage statistics and information about download quotas OAuth scope: macrobond_web_api.read_usage
-            %
-            % No required parameters
-            %
-            % No optional parameters
-            %
-            % Responses:
-            %   200: The operation was successful
-            %   401: Unauthorized. Missing, invalid or expired access token.
-            %   403: Forbidden. Not authorized.
-            %   429: Too many requests. The maximum number of requests per time period has been reached or the number of concurrent requests has been exceeded. The Retry-After header might indicate how long to wait before making a new request.
-            %
-            % Returns: GetUsageStatisticsResponse
-            %
-            % See Also: macrobond.models.GetUsageStatisticsResponse
-            arguments
-              obj macrobond.api.Series
-            end
-
-            % Create the request object
-            request = matlab.net.http.RequestMessage();
-            
-            % Verify that operation supports returning JSON
-            specAcceptHeaders = [...
-                "application/json", ...
-            ];
-            if ismember("application/json",specAcceptHeaders)
-                request.Header(end+1) = matlab.net.http.field.AcceptField('application/json');
-            else
-                error("macrobond:api:seriesGetusagestatisticsGet:UnsupportedMediaType","Generated OpenAPI Classes only support 'application/json' MediaType.\n" + ...
-                    "Operation '%s' does not support this. It may be possible to call this operation by first editing the generated code.","seriesGetusagestatisticsGet")
-            end
-            
-            % No body input, so no need to check its content type
-            
-            % No header parameters
-
-            % Configure default httpOptions
-            httpOptions = obj.httpOptions;
-            % Never convert API response
-            httpOptions.ConvertResponse = false;
-
-            % Configure request verb/method
-            request.Method = matlab.net.http.RequestMethod('GET');
-
-            % Build the request URI
-            if ~isempty(obj.serverUri)
-                % If URI specified in object, use that
-                uri = obj.serverUri;
-            else
-                % If no server specified use base path from OpenAPI spec
-                uri = matlab.net.URI("https://api.macrobondfinancial.com");
-            end
-            % Append the operation end-point
-            uri.EncodedPath = uri.EncodedPath + "/v1/series/getusagestatistics";
-
-            % No path parameters
-
-            % No query parameters
-            
-            % No JSON body parameters
-
-            % No form body parameters
-
-            % Configure Authentication
-            authNames = [...
-                "ClientDirectAccess", ...
-                "auth", ...
-            ];  
-            [request, httpOptions, uri] = obj.requestAuth(authNames, request, httpOptions, uri);
-
-            % Add cookies if set
-            request = obj.applyCookies(request, uri);
-
-            % Call preSend
-            [request, httpOptions, uri] = obj.preSend("seriesGetusagestatisticsGet", request, httpOptions, uri);
-
-            % Perform the request
-            [response, ~, history] = send(request, uri, httpOptions);
-
-            % Handle cookies if set
-            obj.setCookies(history);
-
-            % Call postSend
-            response = obj.postSend("seriesGetusagestatisticsGet", response, request, uri, httpOptions);
-
-            % Handle response
-            code = response.StatusCode;
-            switch (code)
-                case 200
-                    result = macrobond.models.GetUsageStatisticsResponse().fromJSON(response.Body.Data);
-                case 401
-                    result = response.Body.Data;
-                case 403
-                    result = response.Body.Data;
-                case 429
-                    result = response.Body.Data;
-                otherwise % Unexpected output, not declared in spec
-                    % Any response in the OK range will not throw a warning
-                    if (int32(response.StatusCode) < 200 || int32(response.StatusCode) >= 300)
-                        % Others will throw a warning
-                        warning("macrobond:api:seriesGetusagestatisticsGet:UndocumentedResponse","Operation '%s' returned an undocumented response code '%d'.\n" + ...
-                            "Response Body is returned as raw data.","seriesGetusagestatisticsGet",code);
-                    end
-                    % Return the raw body data
-                    result = response.Body.Data;
-            end
-        
-        end % seriesGetusagestatisticsGet method
 
     end %methods
 end %class
